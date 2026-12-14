@@ -1,0 +1,65 @@
+import { defineConfig, type DefaultTheme } from 'vitepress'
+import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { areas } from './areas'
+
+// Se o repositório NÃO for "seuusuario.github.io", troque para '/nome-do-repo/'
+const base = '/'
+
+const docsDir = fileURLToPath(new URL('..', import.meta.url))
+
+// Lê title e date do frontmatter de cada post da área (mais recentes primeiro)
+function postsDaArea(slug: string): DefaultTheme.SidebarItem[] {
+  return readdirSync(docsDir + slug)
+    .filter((f) => f.endsWith('.md') && f !== 'index.md')
+    .map((f) => {
+      const fm = readFileSync(docsDir + slug + '/' + f, 'utf-8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
+      const campo = (k: string) => fm.match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '')
+      return { text: campo('title') ?? f.replace(/\.md$/, ''), link: `/${slug}/${f.replace(/\.md$/, '')}`, date: campo('date') ?? '' }
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(({ text, link }) => ({ text, link }))
+}
+
+const sidebarAreas: DefaultTheme.SidebarItem[] = areas.map((a) => ({
+  text: `<span style="display:inline-flex;align-items:center;gap:8px"><img src="${base}icons/${a.slug}.svg" alt="" width="18" height="18"> ${a.nome}</span>`,
+  link: `/${a.slug}/`,
+  collapsed: true,
+  items: postsDaArea(a.slug)
+}))
+
+export default defineConfig({
+  lang: 'pt-BR',
+  title: 'Anotações',
+  description: 'Blog pessoal feito com VitePress',
+  base,
+  cleanUrls: true,
+  lastUpdated: true,
+
+  themeConfig: {
+    nav: [
+      { text: 'Início', link: '/' },
+      ...areas.map((a) => ({ text: a.nome, link: `/${a.slug}/`, activeMatch: `^/${a.slug}/` })),
+      { text: 'Todos os posts', link: '/posts/' },
+      { text: 'Sobre', link: '/sobre' }
+    ],
+
+    sidebar: {
+      '/posts/': sidebarAreas,
+      ...Object.fromEntries(areas.map((a) => [`/${a.slug}/`, sidebarAreas]))
+    },
+
+    search: { provider: 'local' },
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/seuusuario' }
+    ],
+
+    outline: { label: 'Nesta página' },
+    docFooter: { prev: 'Anterior', next: 'Próximo' },
+    lastUpdated: { text: 'Atualizado em' },
+    darkModeSwitchLabel: 'Tema',
+    returnToTopLabel: 'Voltar ao topo',
+    sidebarMenuLabel: 'Menu'
+  }
+})
