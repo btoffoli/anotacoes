@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { areas } from './areas'
 
 // Se o repositório NÃO for "seuusuario.github.io", troque para '/nome-do-repo/'
-const base = '/'
+const base = '/anotacoes/'
 
 const docsDir = fileURLToPath(new URL('..', import.meta.url))
 
@@ -52,7 +52,7 @@ export default defineConfig({
     search: { provider: 'local' },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/seuusuario' }
+      { icon: 'github', link: 'https://github.com/btoffoli' }
     ],
 
     outline: { label: 'Nesta página' },
