@@ -36,6 +36,16 @@ As áreas são definidas em `docs/.vitepress/areas.ts`. Para criar uma nova, adi
 lá, crie a pasta com um `index.md` (copie o de outra área e troque o `area="..."`)
 e inclua um card em `docs/index.md`.
 
+## Pelo celular
+
+- **Nova anotação:** menu **+ Nova** (`/nova`). O formulário abre o editor do GitHub com o
+  arquivo e o cabeçalho prontos; é só tocar em *Commit changes*.
+- **Editar:** link *Editar esta página no GitHub* no rodapé de cada página, ou *editar* na lista de posts.
+- **Excluir:** link *Excluir esta anotação no GitHub* no rodapé da anotação, ou *excluir* na lista.
+  O arquivo só sai quando você confirma o commit.
+
+Precisa estar logado no GitHub no navegador. O site republica sozinho em ~1 minuto.
+
 ## Novo post
 
 Crie o arquivo na pasta da área, por exemplo `docs/bateria/meu-post.md`:

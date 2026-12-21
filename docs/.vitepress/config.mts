@@ -2,6 +2,7 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { areas } from './areas'
+import { REPO, BRANCH } from './repo'
 
 // Se o repositório NÃO for "seuusuario.github.io", troque para '/nome-do-repo/'
 const base = '/anotacoes/'
@@ -41,6 +42,7 @@ export default defineConfig({
       { text: 'Início', link: '/' },
       ...areas.map((a) => ({ text: a.nome, link: `/${a.slug}/`, activeMatch: `^/${a.slug}/` })),
       { text: 'Todos os posts', link: '/posts/' },
+      { text: '+ Nova', link: '/nova' },
       { text: 'Sobre', link: '/sobre' }
     ],
 
@@ -50,6 +52,11 @@ export default defineConfig({
     },
 
     search: { provider: 'local' },
+
+    editLink: {
+      pattern: `https://github.com/${REPO}/edit/${BRANCH}/docs/:path`,
+      text: 'Editar esta página no GitHub'
+    },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/btoffoli' }
