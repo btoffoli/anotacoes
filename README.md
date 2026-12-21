@@ -32,9 +32,16 @@ O blog é dividido em áreas, cada uma com sua pasta em `docs/`:
 | Bateria            | `docs/bateria/` |
 | Obras e Construção | `docs/obras/`   |
 
-As áreas são definidas em `docs/.vitepress/areas.ts`. Para criar uma nova, adicione-a
-lá, crie a pasta com um `index.md` (copie o de outra área e troque o `area="..."`)
-e inclua um card em `docs/index.md`.
+Para criar uma nova, acrescente **uma linha** em `docs/.vitepress/areas.ts`:
+
+```ts
+{ slug: 'culinaria', nome: 'Culinária', descricao: 'Receitas e técnicas.' },
+```
+
+A página da área (`/culinaria/`), o card da página inicial, o menu, a barra lateral e o
+formulário de nova anotação saem dessa lista. O ícone é `docs/public/icons/<slug>.svg`; sem
+ele, vale o `icons/padrao.svg`. Pelo celular: em **+ Nova**, o link *Acrescente uma linha na
+lista de áreas* abre esse arquivo no editor do GitHub.
 
 ## Pelo celular
 

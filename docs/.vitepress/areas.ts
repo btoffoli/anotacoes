@@ -1,4 +1,9 @@
-// Áreas do blog. Para criar uma nova: adicione aqui e crie a pasta docs/<slug>/ com um index.md.
+// Áreas do blog. Para criar uma nova, basta acrescentar uma linha aqui:
+//   { slug: 'culinaria', nome: 'Culinária', descricao: 'Receitas e técnicas.' },
+// A página da área, o card da página inicial, o menu e a barra lateral saem desta lista.
+// O ícone é docs/public/icons/<slug>.svg; sem esse arquivo, usa o icons/padrao.svg.
+// O slug vira o nome da pasta dos posts (docs/<slug>/) e o endereço: só letras minúsculas,
+// números e hífen.
 export const areas = [
   { slug: 'ti', nome: 'TI', descricao: 'Programação, infraestrutura e ferramentas.' },
   { slug: 'ingles', nome: 'Inglês', descricao: 'Estudos, vocabulário e dicas de inglês.' },

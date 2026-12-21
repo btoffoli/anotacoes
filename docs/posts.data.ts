@@ -12,12 +12,11 @@ export interface Post {
 declare const data: Post[]
 export { data }
 
-const slugs = areas.map((a) => a.slug).join(',')
-
-export default createContentLoader(`{${slugs}}/*.md`, {
+// Um padrão por área (brace com um só item não expande em todo glob).
+export default createContentLoader(areas.map((a) => `${a.slug}/*.md`), {
   transform(raw): Post[] {
     return raw
-      .filter((p) => !p.url.endsWith('/') && p.frontmatter.date)
+      .filter((p) => !p.url.endsWith('/') && !p.url.endsWith('/index') && p.frontmatter.date)
       .map((p) => ({
         title: p.frontmatter.title,
         url: p.url,

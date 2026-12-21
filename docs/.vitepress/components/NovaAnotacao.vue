@@ -54,6 +54,10 @@ const link = computed(() => urlNovoArquivo(area.value, `${slug.value}.md`, conte
       <select v-model="area">
         <option v-for="a in areas" :key="a.slug" :value="a.slug">{{ a.nome }}</option>
       </select>
+      <small class="nova-area">
+        Precisa de outra área?
+        <a :href="urlEditar('.vitepress/areas.ts')" target="_blank" rel="noopener">Acrescente uma linha na lista de áreas</a>.
+      </small>
     </label>
     <label>
       Título
@@ -101,6 +105,7 @@ textarea { resize: vertical; }
   background: var(--vp-c-brand-3); color: var(--vp-c-white) !important; font-weight: 600; text-decoration: none !important;
 }
 .botao.desligado { background: var(--vp-c-gray-2); color: var(--vp-c-text-2) !important; }
+.nova-area { font-weight: 400; color: var(--vp-c-text-2); }
 .aviso { color: var(--vp-c-warning-1); }
 .arquivo, .dica { margin: 0; font-size: 14px; color: var(--vp-c-text-2); }
 </style>
