@@ -1,5 +1,5 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, utimesSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { areas } from './areas'
 import { REPO, BRANCH } from './repo'
@@ -28,12 +28,33 @@ function postsDaArea(slug: string): DefaultTheme.SidebarItem[] {
 const icone = (slug: string) =>
   existsSync(`${docsDir}public/icons/${slug}.svg`) ? `/icons/${slug}.svg` : '/icons/padrao.svg'
 
-const sidebarAreas: DefaultTheme.SidebarItem[] = areas.map((a) => ({
+const montarSidebar = (): DefaultTheme.SidebarItem[] => areas.map((a) => ({
   text: `<span style="display:inline-flex;align-items:center;gap:8px"><img src="${base}${icone(a.slug).slice(1)}" alt="" width="18" height="18"> ${a.nome}</span>`,
   link: `/${a.slug}/`,
   collapsed: true,
   items: postsDaArea(a.slug)
 }))
+const sidebarAreas = montarSidebar()
+
+// O VitePress só lê este arquivo quando o `vitepress dev` sobe, então uma anotação nova
+// (ou um título/data alterado) não entraria na barra lateral. Quando ela muda, este plugin
+// "toca" o config.mts e o próprio VitePress reinicia o servidor com a lista atualizada.
+const sidebarAoVivo = {
+  name: 'anotacoes:sidebar-ao-vivo',
+  apply: 'serve' as const,
+  configureServer(server: { watcher: NodeJS.EventEmitter }) {
+    let atual = JSON.stringify(sidebarAreas)
+    const verificar = (arquivo: string) => {
+      if (!arquivo.endsWith('.md')) return
+      const nova = JSON.stringify(montarSidebar())
+      if (nova === atual) return
+      atual = nova
+      const agora = new Date()
+      utimesSync(fileURLToPath(import.meta.url), agora, agora)
+    }
+    server.watcher.on('add', verificar).on('unlink', verificar).on('change', verificar)
+  }
+}
 
 export default defineConfig({
   lang: 'pt-BR',
@@ -42,6 +63,7 @@ export default defineConfig({
   base,
   cleanUrls: true,
   lastUpdated: true,
+  vite: { plugins: [sidebarAoVivo] },
 
   // Os cards da página inicial saem do areas.ts.
   transformPageData(pageData) {
